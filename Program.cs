@@ -1,48 +1,41 @@
 ﻿using System;
 
-namespace DifferenceofMatrix
+namespace SnakePattern
 {
-    class Program
+    class program
     {
         static void Main()
         {
-            int[,] matA = new int[3, 3];
-            Console.WriteLine("Enter elements of 3x3 matrix:");
-            for (int i = 0; i < matA.GetLength(0); i++)
+            int[,] matA = new int[4, 4];
+            Console.WriteLine("Enter the elements of the 4x4 matrix row-wise:");
+            for (int i = 0; i < 4; i++)
             {
-                for (int j = 0; j < matA.GetLength(1); j++)
+                for (int j = 0; j < 4; j++)
                 {
-                    matA[i, j] = Convert.ToInt32(Console.ReadLine());
+                    matA[i, j] = int.Parse(Console.ReadLine());
                 }
             }
-            Console.WriteLine("The matrix is:", matA);
+            Console.WriteLine("The matrix in snake pattern is:");
 
-            Console.WriteLine("Print the sum of Primary diagonal");
-            int psum = 0;
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < 4; i++)
             {
-                psum += matA[i, i];
-            }
-            Console.WriteLine("Primary diagonal sum is: " + psum);
-
-
-            Console.WriteLine("Print the sum of Secondary diagonal");
-            int ssum = 0;
-            int n = 2;
-            for (int i = 0; i < 3; i++)
-            {
-                for (int j = 0; j < 3; j++)
+                if (i % 2 == 0)
                 {
-                    if ((i + j) == n)
+                    for (int j = 0; j < 4; j++)
                     {
-                        ssum += matA[i, j];
+                        Console.Write(matA[i, j] + " ");
                     }
                 }
-            }
-            Console.WriteLine("Secondary diagonal sum is: " + ssum);
+                else
+                {
+                    for (int j = 3; j >= 0; j--)
+                    {
+                        Console.Write(matA[i, j] + " ");
+                    }
 
-            int difference = Math.Abs(psum - ssum);
-            Console.WriteLine("The difference between the sums of Primary and Secondary diagonal is: " + difference);
+                }
+
+            }
         }
     }
 }
